@@ -65,3 +65,52 @@ Keep small documentation, answer keys and summary evidence in Git.
 
 ## Status
 Design documented; generator interface and tests come next.
+
+## Generator contract
+
+Function: build_qc_example(rng)
+Module: interaction_simulation/qc/generate.py
+Input: a numpy.random.Generator; the caller records the seed.
+
+Return a dictionary containing:
+- sample_ids: dog001 through dog200, in order.
+- variant_ids: snp001 through snp100, in order.
+- clean: complete integer genotype array of shape (200, 100).
+- modified: separate integer array of the same shape.
+- changes: DataFrame with columns sample_id, variant_id,
+  original_dosage, modified_dosage, reason.
+
+Rows represent individuals and columns represent variants.
+Dosages 0, 1 and 2 count a designated allele, not necessarily the
+minor allele. Missing genotypes use -1 internally.
+
+Generate the baseline independently from Binomial(2, 0.30).
+Preserve it unchanged and introduce these modifications into a copy:
+
+1. snp001: set exactly 40 randomly selected individuals to missing,
+   excluding dog001. Reason: variant_missingness.
+2. snp002: set all dosages to zero except dog002, with dosage 1.
+   Designated-allele frequency before filtering: 1/400.
+   Reason: rare_variant.
+3. snp003: randomly assign 100 individuals dosage 0 and the other
+   100 dosage 2. Reason: heterozygote_deficit.
+4. dog001: set exactly 20 randomly selected variants to missing,
+   selecting only from snp004 through snp100.
+   Reason: sample_missingness.
+
+Record every changed entry exactly once, excluding assignments that
+leave the baseline value unchanged. Order records by source sample
+order, then source variant order. Before/after values must match
+the matrices. The four modification regions do not overlap.
+
+Recreating the RNG with the same seed reproduces all outputs.
+The function advances the supplied RNG normally.
+The clean and modified arrays must not share memory.
+The function does not write files, run PLINK or filter data.
+
+Tests will check dimensions, identifiers, genotype values,
+reproducibility, separate arrays, deliberate modification patterns
+and completeness of the change record.
+
+"Clean" means no deliberately introduced problems; it does not
+guarantee that every variant passes statistical QC filters.
