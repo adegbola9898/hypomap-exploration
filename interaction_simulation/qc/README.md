@@ -114,3 +114,63 @@ and completeness of the change record.
 
 "Clean" means no deliberately introduced problems; it does not
 guarantee that every variant passes statistical QC filters.
+
+## PED/MAP export contract
+
+Function:
+write_ped_map(genotypes, sample_ids, variant_ids, prefix)
+
+Module:
+interaction_simulation/qc/export.py
+
+Inputs:
+- A two-dimensional integer genotype array.
+- Ordered sample and variant identifiers matching its dimensions.
+- An output prefix, normally beneath tmp/plink_qc/.
+
+Allele convention:
+- Dosage counts copies of A.
+- 0 becomes G G.
+- 1 becomes A G.
+- 2 becomes A A.
+- Missing dosage -1 becomes 0 0.
+- PLINK may label alleles differently; interpret results by allele
+  identity, not by assuming A1 always represents our designated allele.
+
+PED output:
+- One row per sample, preserving input order.
+- FID and IID both equal the supplied sample identifier.
+- Paternal and maternal identifiers are 0.
+- Sex is 0 (unknown); phenotype is -9 (missing).
+- Genotype allele pairs follow input variant order.
+- No header.
+
+MAP output:
+- One row per variant, preserving input order.
+- All variants use synthetic chromosome 1.
+- Variant identifiers come from the input.
+- Genetic distance is 0.
+- Base-pair positions are 1000, 2000, 3000, and so on.
+- Coordinates are illustrative, not mapped canine loci.
+- No header.
+
+Validation before writing:
+- Both matrix dimensions are nonzero.
+- Identifier counts match the corresponding dimensions.
+- Identifiers are unique within each list, nonempty strings,
+  and contain no whitespace.
+- Genotypes have an integer dtype and values only in {-1, 0, 1, 2}.
+- Neither destination file already exists.
+
+Behaviour:
+- Create the parent directory if needed.
+- Write files named by appending .ped and .map to the prefix.
+- Return the two pathlib.Path objects in PED, MAP order.
+- Do not mutate the input matrix or identifier lists.
+- Do not run PLINK, filter genotypes or generate phenotypes.
+
+Tests:
+- Use a small hand-defined matrix containing all four dosage values.
+- Check exact allele conversion, metadata, coordinates and ordering.
+- Check rejection of invalid inputs before output files are written.
+- Check that existing output files are not overwritten.
