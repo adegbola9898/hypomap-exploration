@@ -1,0 +1,25 @@
+PLINK v1.9.1 64-bit (11 Nov 2026)
+Options in effect:
+  --bfile tmp/plink_toy/toy
+  --dog
+  --out tmp/plink_toy/toy_roundtrip
+  --recode
+
+Hostname: DESKTOP-58IKDP5
+Working directory: /home/samuel/projects/hypomap-exploration
+Start time: Sun Nov 29 18:15:01 2026
+
+Random number seed: 1795972501
+7807 MB RAM detected; reserving 3903 MB for main workspace.
+3 variants loaded from .bim file.
+5 dogs (3 males, 2 females) loaded from .fam.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 5 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is 0.933333.
+3 variants and 5 dogs pass filters and QC.
+Note: No phenotypes present.
+--recode ped to tmp/plink_toy/toy_roundtrip.ped +
+tmp/plink_toy/toy_roundtrip.map ... done.
+
+End time: Sun Nov 29 18:15:01 2026

@@ -1,0 +1,6 @@
+FID IID obesity_score
+dog1 dog1 0.2
+dog2 dog2 1.1
+dog3 dog3 -0.4
+dog4 dog4 0.7
+dog5 dog5 1.5

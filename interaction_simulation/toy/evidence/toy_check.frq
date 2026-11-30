@@ -1,0 +1,4 @@
+ CHR  SNP   A1   A2          MAF  NCHROBS
+   1 snp1    A    G          0.4       10
+   1 snp2    T    C         0.25        8
+   2 snp3    A    T          0.3       10

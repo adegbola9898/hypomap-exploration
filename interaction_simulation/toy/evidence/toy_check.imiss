@@ -1,0 +1,6 @@
+ FID  IID MISS_PHENO   N_MISS   N_GENO   F_MISS
+dog1 dog1          Y        0        3        0
+dog2 dog2          Y        0        3        0
+dog3 dog3          Y        0        3        0
+dog4 dog4          Y        1        3   0.3333
+dog5 dog5          Y        0        3        0
