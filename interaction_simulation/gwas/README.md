@@ -170,3 +170,68 @@ does not change results. Do not reuse a cohort RNG across repetitions.
 
 Generate and save the variant table once, then reuse it for all cohorts.
 Record the NumPy version alongside the seed and stream scheme.
+
+## Cohort-generator interface
+
+Function:
+simulate_cohort(variants, n_samples, rng, *, residual_sd=1.0)
+
+Module:
+interaction_simulation/gwas/cohort.py
+
+Inputs:
+- variants: a DataFrame containing variant_id, counted_allele,
+  allele_frequency and beta, in the required genotype-column order.
+- n_samples: a positive integer, excluding Boolean values.
+- rng: a supplied numpy.random.Generator.
+- residual_sd: finite, nonnegative numeric value, excluding Booleans.
+
+Production simulations use residual_sd=1.0.
+Zero is permitted for deterministic equation tests.
+Small variant tables and sample sizes are permitted for unit tests.
+
+Validation before simulation:
+- The variant table is nonempty and contains the required columns.
+- Variant IDs are unique, nonempty strings without whitespace.
+- counted_allele is A for every variant.
+- Allele frequencies and effects are finite numeric values,
+  excluding Booleans.
+- Every allele-frequency parameter lies strictly between 0 and 1.
+- Invalid inputs raise ValueError.
+
+Output:
+A dictionary containing:
+- sample_ids: strings sample000001 through sampleNNNNNN, in order.
+- variant_ids: variant identifiers in input row order.
+- genotypes: integer array of shape (n_samples, n_variants).
+- phenotypes: DataFrame with columns FID, IID, genetic_value,
+  residual and Y, in the same sample order.
+
+FID and IID both equal sample_ids.
+Genotype column order follows table row order, not its index labels.
+Genotypes count copies of allele A and contain only 0, 1 and 2.
+
+Generation:
+1. Draw independent Binomial(2, p) genotypes using each variant's
+   allele-frequency parameter.
+2. Calculate genetic_value as the genotype matrix multiplied by
+   the beta vector.
+3. Draw independent Normal(0, residual_sd) residuals.
+4. Set Y = genetic_value + residual, with no standardisation.
+
+The supplied variant table is not mutated.
+The supplied RNG advances normally.
+Recreating the RNG with the same seed reproduces all outputs.
+Sample identifiers are local to each cohort; cohorts must not be
+merged on these identifiers without an additional cohort identifier.
+
+The function does not write files, run association tests or filter
+variants. Finite-sample allele frequencies need not equal their
+generating parameters. Do not redraw a cohort to obtain nicer results.
+
+Tests:
+- Dimensions, identifiers, ordering and permitted genotype values.
+- Reproducibility and preservation of the input variant table.
+- Y equals genetic_value plus residual.
+- With zero residual SD, Y equals the known genetic contribution.
+- Invalid inputs are rejected.
