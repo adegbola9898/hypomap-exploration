@@ -1,0 +1,6 @@
+stage	n_samples	n_variants	removed_samples	removed_variants
+before	200	100		
+sample_missingness	199	100	dog001/dog001	
+variant_missingness	199	99		snp001
+minor_allele_frequency	199	98		snp002
+hardy_weinberg	199	97		snp003

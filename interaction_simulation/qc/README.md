@@ -64,7 +64,9 @@ Generated genotype files belong under tmp/.
 Keep small documentation, answer keys and summary evidence in Git.
 
 ## Status
-Design documented; generator interface and tests come next.
+Completed: tested genotype generation and PED/MAP export, PLINK reporting, sequential filtering and identifier checks.
+The modified dataset went from 200 samples and 100 variants to 199 samples and 97 variants, with the expected removals.
+See findings.md and evidence/filter_summary.tsv.
 
 ## Generator contract
 

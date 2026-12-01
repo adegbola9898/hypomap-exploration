@@ -1,0 +1,30 @@
+PLINK v1.9.1 64-bit (11 Nov 2026)
+Options in effect:
+  --bfile tmp/plink_qc/modified_binary
+  --dog
+  --make-bed
+  --mind 0.05
+  --out tmp/plink_qc/modified_step1_mind
+
+Hostname: DESKTOP-58IKDP5
+Working directory: /home/samuel/projects/hypomap-exploration
+Start time: Tue Dec  1 01:18:41 2026
+
+Random number seed: 1796084321
+7807 MB RAM detected; reserving 3903 MB for main workspace.
+100 variants loaded from .bim file.
+200 dogs (0 males, 0 females, 200 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to tmp/plink_qc/modified_step1_mind.nosex .
+1 dog removed due to missing genotype data (--mind).
+ID written to tmp/plink_qc/modified_step1_mind.irem .
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 199 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate in remaining samples is 0.99799.
+100 variants and 199 dogs pass filters and QC.
+Note: No phenotypes present.
+--make-bed to tmp/plink_qc/modified_step1_mind.bed +
+tmp/plink_qc/modified_step1_mind.bim + tmp/plink_qc/modified_step1_mind.fam ...
+done.
+
+End time: Tue Dec  1 01:18:41 2026

@@ -1,0 +1,25 @@
+{
+  "seed": 20261201,
+  "n_samples": 200,
+  "n_variants": 100,
+  "designated_allele": "A",
+  "baseline_allele_frequency_parameter": 0.3,
+  "git_commit": "a1956af7acc826be88f573896f41f51a17504b95",
+  "git_status_before_generation": [],
+  "software_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "missing_genotypes": {
+    "clean": 0,
+    "modified": 60
+  },
+  "changed_genotypes": 310,
+  "sha256": {
+    "tmp/plink_qc/clean.ped": "5925fce823beb4ef8edda131b4ee937255648c69b4faba09a6f3a6e11d7e5dc8",
+    "tmp/plink_qc/clean.map": "6e4ae87e0064a423baed925e08d2d9bb1506269e00f723b91c620e96e12e185c",
+    "tmp/plink_qc/modified.ped": "1ad8e2efc41218828b67c5333fc70960f47cffb2d1912dcc02c23c581450d155",
+    "tmp/plink_qc/modified.map": "6e4ae87e0064a423baed925e08d2d9bb1506269e00f723b91c620e96e12e185c",
+    "interaction_simulation/qc/evidence/changes.tsv": "75bdd5431330ea6ae8b741bd11f02fa16953c758a23525ac068b141ba702a481"
+  }
+}
