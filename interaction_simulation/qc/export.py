@@ -1,11 +1,15 @@
 """Export synthetic genotype dosages to PED/MAP files."""
 
+from numbers import Integral
 from pathlib import Path
 
 import numpy as np
 
 
-def write_ped_map(genotypes, sample_ids, variant_ids, prefix):
+def write_ped_map(
+    genotypes, sample_ids, variant_ids, prefix,
+    *, chromosomes=None, positions=None
+):
     """Write ordered PED/MAP files and return their paths."""
     if not isinstance(genotypes, np.ndarray) or genotypes.ndim != 2:
         raise ValueError("Genotypes must be a two-dimensional NumPy array.")
@@ -38,6 +42,44 @@ def write_ped_map(genotypes, sample_ids, variant_ids, prefix):
         if len(set(identifiers)) != len(identifiers):
             raise ValueError(f"{label} identifiers must be unique.")
 
+    if (chromosomes is None) != (positions is None):
+        raise ValueError("Supply both chromosomes and positions, or neither.")
+
+    if chromosomes is None:
+        chromosome_values = [1] * n_variants
+        position_values = [
+            index * 1000 for index in range(1, n_variants + 1)
+        ]
+    else:
+        def validate_coordinates(values, label, maximum=None):
+            # Object dtype preserves Boolean and floating-point inputs.
+            array = np.asarray(values, dtype=object)
+            if array.ndim != 1 or len(array) != n_variants:
+                raise ValueError(
+                    f"{label} must be one-dimensional and match variant count."
+                )
+
+            result = []
+            for value in array:
+                if (
+                    isinstance(value, (bool, np.bool_))
+                    or not isinstance(value, Integral)
+                    or value <= 0
+                    or (maximum is not None and value > maximum)
+                ):
+                    raise ValueError(f"Invalid {label} value: {value!r}")
+                result.append(int(value))
+            return result
+
+        chromosome_values = validate_coordinates(
+            chromosomes, "chromosomes", maximum=38
+        )
+        position_values = validate_coordinates(positions, "positions")
+
+        pairs = list(zip(chromosome_values, position_values))
+        if len(set(pairs)) != n_variants:
+            raise ValueError("Chromosome/position pairs must be unique.")
+
     prefix = Path(prefix)
     ped_path = Path(f"{prefix}.ped")
     map_path = Path(f"{prefix}.map")
@@ -63,7 +105,9 @@ def write_ped_map(genotypes, sample_ids, variant_ids, prefix):
             handle.write(" ".join(fields) + "\n")
 
     with map_path.open("x", encoding="utf-8") as handle:
-        for position, variant_id in enumerate(variant_ids, start=1):
-            handle.write(f"1 {variant_id} 0 {position * 1000}\n")
+        for chromosome, variant_id, position in zip(
+            chromosome_values, variant_ids, position_values
+        ):
+            handle.write(f"{chromosome} {variant_id} 0 {position}\n")
 
     return ped_path, map_path

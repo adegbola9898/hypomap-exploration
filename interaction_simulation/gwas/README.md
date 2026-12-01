@@ -235,3 +235,40 @@ Tests:
 - Y equals genetic_value plus residual.
 - With zero residual SD, Y equals the known genetic contribution.
 - Invalid inputs are rejected.
+
+## Exporter extension for GWAS coordinates
+
+Extend the existing function in interaction_simulation/qc/export.py:
+
+write_ped_map(
+    genotypes, sample_ids, variant_ids, prefix,
+    *, chromosomes=None, positions=None
+)
+
+Existing behaviour:
+- When both optional arguments are omitted, retain chromosome 1
+  and positions 1000, 2000, etc.
+- Existing QC exports and their tests must remain unchanged.
+
+Explicit coordinates:
+- chromosomes and positions must either both be supplied or both
+  be omitted.
+- Each must be a one-dimensional sequence matching the variant count.
+- Chromosomes must be integers from 1 through 38.
+- Positions must be positive integers.
+- Boolean values are not accepted as integers.
+- Chromosome/position pairs must be unique.
+- Invalid coordinates raise ValueError before any output is written.
+
+Preserve the supplied variant order; do not sort the genotype matrix
+or its associated coordinates.
+Do not mutate the supplied coordinate sequences.
+
+All existing identifier, genotype and overwrite checks still apply.
+Allele A remains the counted allele.
+PED contents and the return value remain unchanged.
+Only MAP chromosome and position fields use the optional coordinates.
+
+For the GWAS export, supply chromosome and position columns from
+the same ordered variant table used to generate the cohort.
+Phenotype-file creation will be handled separately.
