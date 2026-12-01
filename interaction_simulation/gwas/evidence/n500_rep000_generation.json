@@ -1,0 +1,32 @@
+{
+  "master_seed": 20261202,
+  "variant_stream_key": [
+    0
+  ],
+  "cohort_stream_key": [
+    1,
+    500,
+    0
+  ],
+  "repetition_index": 0,
+  "n_samples": 500,
+  "n_variants": 5000,
+  "n_causal_variants": 4,
+  "residual_sd": 1.0,
+  "counted_allele": "A",
+  "git_commit": "131052ab9da8d2d47aa5209550f40047bd240d37",
+  "git_status_before_generation": [],
+  "software_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "sha256": {
+    "interaction_simulation/gwas/evidence/variants.tsv": "e5a53957fae66d0674e168ddf7848ca76f8a3d9aef52c83a49951908e7e29925",
+    "tmp/plink_gwas/n500_rep000/cohort.ped": "01cd16bb2031f7454ae8cf06096536180b1636ca10d896c8a6d1a2f785936f0e",
+    "tmp/plink_gwas/n500_rep000/cohort.map": "f18481d2ce7cca3993878617fb19d2e3d06578ec9b6f3a487ea6b6e8027fceb8",
+    "tmp/plink_gwas/n500_rep000/phenotypes.tsv": "ab1bfcc3b2d6175cd0fdd9cbc7db0a4b546e02719b388a8e302a4130f5c4540a",
+    "tmp/plink_gwas/n500_rep000/phenotype_components.tsv": "157c1763eaacf682e85de200663eebe6245e99537a907d600ae8a81e05361328",
+    "tmp/plink_gwas/n500_rep000/genotypes.npy": "4e40321d234d77e355ed8b01ca1c58d7acb734814315c4757db067b9aa490dc7"
+  }
+}

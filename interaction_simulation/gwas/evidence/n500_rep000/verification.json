@@ -1,0 +1,25 @@
+{
+  "cohort": "n500_rep000",
+  "generation_manifest": "../n500_rep000_generation.json",
+  "regression_check": {
+    "variants_checked": [
+      "causal001",
+      "causal002",
+      "causal003",
+      "causal004",
+      "null0001",
+      "null0044"
+    ],
+    "effect_convention": "Copies of allele A",
+    "relative_tolerance": 0.0001,
+    "absolute_tolerance": 1e-08,
+    "status": "passed",
+    "scope": "Selected regressions, not all 5000 regressions"
+  },
+  "sha256": {
+    "cohort_binary.log": "58dfbc73bb645ed1b81e151d77f6ac63ce63b828afbb9b09c9ef7ed5e95a1ff1",
+    "scan.log": "beac437ce827b1a0efd32477e191e8e813ecd1a95ee1a6331563e2efcee92510",
+    "scan.Y.glm.linear": "1f905fdac1875d1c7284b9c1650041af6020eda14fbd9e2b9d5e85e7775c8d21",
+    "python_regression_check.tsv": "440fef84da95022e3a6805a6a55962ce8b098e777d6265f2b783e4e1bb2ef4da"
+  }
+}
