@@ -1,0 +1,5 @@
+
+# Preserve native report formatting and empty trailing TSV fields.
+interaction_simulation/qc/evidence/clean_before.hwe whitespace=-blank-at-eol
+interaction_simulation/qc/evidence/modified_before.hwe whitespace=-blank-at-eol
+interaction_simulation/qc/evidence/filter_summary.tsv whitespace=-blank-at-eol
