@@ -272,3 +272,78 @@ Only MAP chromosome and position fields use the optional coordinates.
 For the GWAS export, supply chromosome and position columns from
 the same ordered variant table used to generate the cohort.
 Phenotype-file creation will be handled separately.
+
+## Single-cohort runner
+
+Function:
+run_cohort(variant_path, output_dir, *, n_samples, repetition,
+           master_seed=20261202, plink="plink", plink2="plink2")
+
+Module:
+interaction_simulation/gwas/run.py
+
+Purpose:
+Generate, export and scan one cohort using the existing tested
+functions and the PLINK commands verified in the first scan.
+
+Inputs:
+- Path to the saved variant specification.
+- A new output directory for this cohort.
+- Sample size: 500 or 2000.
+- Repetition index: an integer from 0 through 99.
+- Master seed and executable names or paths.
+- Boolean values are not accepted as integer settings.
+
+Before execution:
+- Validate settings and the saved variant specification.
+- Verify its SHA256 against the variant-table checksum recorded in
+  evidence/n500_rep000_generation.json.
+- Load floating-point values using pandas read_csv with
+  float_precision="round_trip".
+- Require 5,000 unique variants and the documented four causal variants.
+- Check both PLINK executables are available.
+- Refuse to overwrite an existing output directory.
+
+Execution:
+- Use stream key (1, n_samples, repetition).
+- Reuse simulate_cohort and write_ped_map.
+- Preserve the saved chromosome, position and allele conventions.
+- Write a phenotype file containing only FID, IID and Y.
+- Convert PED/MAP with PLINK 1.9.
+- Run PLINK 2 with --glm allow-no-covars.
+- Use subprocess argument lists and check return codes.
+- Run sequentially; do not introduce parallel execution.
+
+Result validation:
+- Exactly 5,000 ADD rows with unique variant IDs matching the input.
+- OBS_CT equals the requested sample size for every variant.
+- ERRCODE is "." for every variant.
+- BETA, SE and P are finite; SE is positive and P lies in [0, 1].
+- Tested alleles are A or G.
+- Result coordinates match the saved variant specification by ID.
+- Binary sample identifiers and order match the phenotype file.
+
+Provenance:
+- Record settings, stream key, variant-table checksum, code commit
+  and working-tree status.
+- Record Python package versions and PLINK versions.
+- Record executed commands and checksums of input/output files.
+- Write a successful completion manifest only after validation passes.
+- Return the completed manifest as a dictionary.
+
+Failure handling:
+- Raise a clear error on invalid input, failed commands or invalid results.
+- Retain available logs and partial files for diagnosis.
+- Never label a failed run as complete or silently exclude it.
+- Do not retry with another seed.
+
+Storage:
+- Individual-level files and full repeated-scan outputs remain under tmp/.
+- Preserve small cohort manifests and analysis summaries in the project
+  before removing temporary data.
+- No automatic cleanup in the first implementation.
+
+Pilot:
+- Reuse the verified n500_rep000 result; do not count it twice.
+- Run n500 repetitions 1-4 and n2000 repetitions 0-4.
+- Inspect the pilot before starting the full repeated analysis.
