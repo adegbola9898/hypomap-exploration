@@ -460,3 +460,42 @@ effects equal to the generating effects, while finite samples can differ.
 
 These results describe the stated synthetic design, not power in an
 actual canine cohort.
+
+### Effect-summary interface
+
+Function:
+summarise_effect(estimates, standard_errors, observation_counts,
+                 *, true_effect)
+
+Module: interaction_simulation/gwas/summaries.py
+
+Inputs:
+- Equally sized, one-dimensional sequences for one variant at one
+  sample size, with at least two repetitions.
+- estimates: finite numeric effects already aligned to allele A.
+- standard_errors: finite, strictly positive numeric values.
+- observation_counts: integers greater than 2, identical across
+  repetitions for this fixed-sample-size experiment.
+- true_effect: a finite numeric scalar.
+- Boolean values are invalid for all numeric inputs.
+
+Calculations:
+- Per-repetition 95% t interval with df = observation_count - 2.
+- Coverage includes equality at either interval boundary.
+- Mean estimate and bias relative to true_effect.
+- Bias MCSE: sample standard deviation of estimates / sqrt(R).
+- Coverage summary via summarise_proportion.
+
+Return a dictionary containing:
+- repetitions
+- mean_estimate
+- bias
+- bias_mcse
+- ci_lower: NumPy array of per-repetition lower limits
+- ci_upper: NumPy array of per-repetition upper limits
+- covered: Boolean NumPy array
+- coverage: dictionary returned by summarise_proportion
+
+Reject invalid inputs with ValueError; do not silently drop records.
+Do not mutate inputs or write files.
+The caller checks variant identity and repetition completeness.
