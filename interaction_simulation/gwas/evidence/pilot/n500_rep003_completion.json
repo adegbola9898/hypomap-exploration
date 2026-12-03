@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "n_samples": 500,
+  "n_variants": 5000,
+  "master_seed": 20261202,
+  "repetition": 3,
+  "stream_key": [
+    1,
+    500,
+    3
+  ],
+  "residual_sd": 1.0,
+  "variant_file": "/home/samuel/projects/hypomap-exploration/interaction_simulation/gwas/evidence/variants.tsv",
+  "variant_sha256": "e5a53957fae66d0674e168ddf7848ca76f8a3d9aef52c83a49951908e7e29925",
+  "git": {
+    "commit": "71aa8ac32472f85f2c4baba17b6adcdd0ad1832e",
+    "status": []
+  },
+  "software_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "tool_versions": {
+    "plink": "PLINK v1.9.1 64-bit (11 Nov 2026)",
+    "plink2": "PLINK v2.0.0-b.1.4LM 64-bit Intel (7 Nov 2026)"
+  },
+  "commands": [
+    [
+      "/home/samuel/.local/opt/plink/plink1_20261111/plink",
+      "--file",
+      "/home/samuel/projects/hypomap-exploration/tmp/plink_gwas/n500_rep003/cohort",
+      "--dog",
+      "--make-bed",
+      "--out",
+      "/home/samuel/projects/hypomap-exploration/tmp/plink_gwas/n500_rep003/cohort_binary"
+    ],
+    [
+      "/home/samuel/.local/opt/plink/plink2_20261107/plink2",
+      "--bfile",
+      "/home/samuel/projects/hypomap-exploration/tmp/plink_gwas/n500_rep003/cohort_binary",
+      "--dog",
+      "--pheno",
+      "/home/samuel/projects/hypomap-exploration/tmp/plink_gwas/n500_rep003/phenotypes.tsv",
+      "--pheno-name",
+      "Y",
+      "--glm",
+      "allow-no-covars",
+      "--out",
+      "/home/samuel/projects/hypomap-exploration/tmp/plink_gwas/n500_rep003/scan"
+    ]
+  ],
+  "validation": {
+    "sample_alignment": "passed",
+    "association_results": "passed"
+  },
+  "output_sha256": {
+    "cohort.map": "f18481d2ce7cca3993878617fb19d2e3d06578ec9b6f3a487ea6b6e8027fceb8",
+    "cohort.ped": "254a5240eb71e0456f4e7d924c11947333cff99937a4efee3ba15cb53b5bc157",
+    "cohort_binary.bed": "9fda959d7c5f8d0fc21c82c9fb8f116c5b71b19cb384a5df6687523b4515117d",
+    "cohort_binary.bim": "fd47e6598f6a44302f67cddf67e8e17f7d55b71391d4e552188a78149f9df6ef",
+    "cohort_binary.fam": "63808d86080dfaf38c03ba6ee90b40189678a449866be5cea2052189a4b8822c",
+    "cohort_binary.log": "482aa0858a71780ad7bff78fd1c87893da4ab962401a6d4c4735955ed2b31745",
+    "cohort_binary.nosex": "0191301c79f49b38b074caec5b2d84477d1a44038b8722f66d5150e40b626d48",
+    "command_1.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command_1.stdout.txt": "538ccb19137cb74cfe7f7dd8d0ed87fb2c666a36be7ae386bc5a822af06579bf",
+    "command_2.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command_2.stdout.txt": "f7a96badb5323733e6b726ab3f8a3e932f51882fad32af3781cf20788f20e74f",
+    "genotypes.npy": "05590c1950dd50ca91e1ae687a5f9a2ab496ec37225d007b2d8f07f70e2f55f9",
+    "phenotype_components.tsv": "7a733af73de5295fc5f65bb518ed2bac14cbd870345a9be3515a34938147c8f2",
+    "phenotypes.tsv": "cfd0ba1400a018a9b8eff55e67934b662a36e3d80f8c2a08e17766e1e3608b2b",
+    "scan.Y.glm.linear": "59b9092bde25088fc46fc63e207d6c6dc24ccd8cbd903fd859fda1ac2398dbe0",
+    "scan.log": "a1d64939475904bd7075a9153d946b4f739e97e57519d70cfcbb3c8bdab26c73"
+  },
+  "completed_at_utc": "2026-12-03T17:08:08.022210+00:00"
+}
