@@ -378,3 +378,85 @@ Use the preserved n2000_rep000 scan, selected before inspecting results.
 - Verify the source scan checksum before plotting.
 - Save PNG and PDF versions and the plotted QQ coordinates.
 - Interpret this as one predefined teaching run, not a power estimate.
+
+## Repeated-analysis summary contract
+
+Purpose:
+Summarise the 100 predefined repetitions at each sample size.
+Include pilot repetitions 0-4 once, alongside repetitions 5-99.
+
+### Per-run records
+Retain, for each causal variant:
+- Sample size and repetition index.
+- Variant ID, generating allele frequency and true A-allele effect.
+- Tested allele, A-aligned estimate, standard error and p-value.
+- Number of observations.
+- 95% confidence-interval limits.
+- Nominal and scan-wide rejection indicators.
+- Whether the interval contains the generating effect.
+
+For each scan, also retain:
+- Number of null variants tested.
+- Null rejection counts and fractions at both thresholds.
+- Whether any null variant passes each threshold.
+
+Use strict p < 0.05 and p < 0.00001 comparisons.
+
+### Effect alignment and confidence intervals
+If PLINK tests A, retain BETA.
+If it tests G, negate BETA to express the effect per A allele.
+Standard errors and two-sided p-values are unchanged.
+
+For these intercept-plus-one-genotype regressions:
+- Residual degrees of freedom = OBS_CT - 2.
+- 95% interval = A-aligned estimate +/- t(0.975, df) * SE.
+- Coverage includes equality at either interval boundary.
+
+These are ordinary per-variant intervals, not simultaneous intervals.
+Calculate coverage using all valid repetitions, not only discoveries.
+Use the preserved PLINK text precision consistently.
+
+### Causal-variant summaries
+Group by sample size and variant ID.
+Report:
+- Number of repetitions.
+- Mean estimated A-allele effect.
+- Bias: mean estimate minus generating effect.
+- Bias Monte Carlo SE: sample SD of estimates / sqrt(R).
+- 95% interval coverage proportion.
+- Detection proportion at each significance threshold.
+
+For each detection or coverage proportion q:
+- Monte Carlo SE = sqrt(q * (1 - q) / R).
+- Also report a 95% Wilson binomial interval, including when q is 0 or 1.
+
+Do not pool the four causal variants into one power estimate:
+their allele frequencies and effects differ.
+
+### Null summaries
+For each sample size and significance threshold:
+- Mean of the per-scan null rejection fractions.
+- Monte Carlo SE = sample SD of those fractions / sqrt(R).
+- Proportion of scans with at least one null rejection.
+- Its binomial Monte Carlo SE and 95% Wilson interval.
+
+Do not treat all null-variant tests across scans as independent
+replicates when calculating uncertainty for the mean fraction.
+
+### Completeness and failures
+Require exactly repetitions 0-99 at each sample size for final summaries.
+Each repetition must have four distinct causal records and one scan record.
+Verify common variant identity and generating settings across runs.
+
+Do not silently omit failed runs, duplicate repetitions or missing records.
+Investigate failures before producing final estimates.
+A pilot-only summary must be labelled as such.
+
+### Interpretation
+Power and coverage are simulation estimates with Monte Carlo uncertainty.
+The generating effects are joint effects; the fitted regressions are
+single-variant models. Independence makes their population marginal
+effects equal to the generating effects, while finite samples can differ.
+
+These results describe the stated synthetic design, not power in an
+actual canine cohort.
