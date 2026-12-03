@@ -362,3 +362,19 @@ Completion record:
 - Write output_dir/completion.json only after commands and result
   validation succeed.
 - Failed execution must not create this completion record.
+
+## Figure 1 specification
+Use the preserved n2000_rep000 scan, selected before inspecting results.
+
+- Left panel: Manhattan plot of all 5,000 variants.
+- Highlight and label the four known causal variants.
+- Show the scan-wide threshold p = 0.00001.
+- Right panel: QQ plot using only the 4,996 known null variants.
+- Sort null p-values ascending and compare -log10(p) with
+  -log10(i / (m + 1)), where i=1,...,m and m=4996.
+- The diagonal represents agreement with uniform-reference quantiles.
+- No confidence envelope or genomic-inflation estimate is included.
+- Reject nonpositive p-values rather than silently clipping them.
+- Verify the source scan checksum before plotting.
+- Save PNG and PDF versions and the plotted QQ coordinates.
+- Interpret this as one predefined teaching run, not a power estimate.
