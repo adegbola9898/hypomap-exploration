@@ -298,8 +298,9 @@ Before execution:
 - Validate settings and the saved variant specification.
 - Verify its SHA256 against the variant-table checksum recorded in
   evidence/n500_rep000_generation.json.
-- Load floating-point values using pandas read_csv with
-  float_precision="round_trip".
+- Load the verified bytes using pandas read_csv with its default
+  float parser. Exact recovery of the saved specification was
+  confirmed with the locked pandas 3.1.1 environment.
 - Require 5,000 unique variants and the documented four causal variants.
 - Check both PLINK executables are available.
 - Refuse to overwrite an existing output directory.
@@ -347,3 +348,17 @@ Pilot:
 - Reuse the verified n500_rep000 result; do not count it twice.
 - Run n500 repetitions 1-4 and n2000 repetitions 0-4.
 - Inspect the pilot before starting the full repeated analysis.
+
+Runner source-verification detail:
+- Find n500_rep000_generation.json beside the supplied variant table.
+- Read its sha256 entry named
+  interaction_simulation/gwas/evidence/variants.tsv.
+- Compare that recorded hash with the supplied file's actual SHA256.
+- A mismatch raises ValueError before output-directory creation or
+  external command execution.
+- A missing reference manifest raises FileNotFoundError.
+
+Completion record:
+- Write output_dir/completion.json only after commands and result
+  validation succeed.
+- Failed execution must not create this completion record.
