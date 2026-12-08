@@ -1,0 +1,33 @@
+PLINK v1.9.1 64-bit (11 Nov 2026)
+Options in effect:
+  --dog
+  --file tmp/interaction_teaching/B_intact/cohort
+  --make-bed
+  --out tmp/interaction_teaching/B_intact/cohort_binary
+
+Hostname: DESKTOP-58IKDP5
+Working directory: /home/samuel/projects/hypomap-exploration
+Start time: Tue Dec  8 12:40:14 2026
+
+Random number seed: 1796730014
+7807 MB RAM detected; reserving 3903 MB for main workspace.
+Scanning .ped file... done.
+Performing single-pass .bed write (5000 variants, 2000 dogs).
+--file: tmp/interaction_teaching/B_intact/cohort_binary-temporary.bed +
+tmp/interaction_teaching/B_intact/cohort_binary-temporary.bim +
+tmp/interaction_teaching/B_intact/cohort_binary-temporary.fam written.
+5000 variants loaded from .bim file.
+2000 dogs (0 males, 0 females, 2000 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to
+tmp/interaction_teaching/B_intact/cohort_binary.nosex .
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 2000 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is exactly 1.
+5000 variants and 2000 dogs pass filters and QC.
+Note: No phenotypes present.
+--make-bed to tmp/interaction_teaching/B_intact/cohort_binary.bed +
+tmp/interaction_teaching/B_intact/cohort_binary.bim +
+tmp/interaction_teaching/B_intact/cohort_binary.fam ... done.
+
+End time: Tue Dec  8 12:40:14 2026

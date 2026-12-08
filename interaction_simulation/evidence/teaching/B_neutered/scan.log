@@ -1,0 +1,26 @@
+PLINK v2.0.0-b.1.4LM 64-bit Intel (7 Nov 2026)
+Options in effect:
+  --bfile tmp/interaction_teaching/B_neutered/cohort_binary
+  --dog
+  --glm allow-no-covars
+  --out tmp/interaction_teaching/B_neutered/scan
+  --pheno tmp/interaction_teaching/B_neutered/phenotypes.tsv
+  --pheno-name Y
+
+Hostname: DESKTOP-58IKDP5
+Working directory: /home/samuel/projects/hypomap-exploration
+Start time: Tue Dec  8 12:40:15 2026
+
+Random number seed: 1796730015
+7807 MiB RAM detected, ~6333 available; reserving 3903 MiB for main workspace.
+Using up to 8 compute threads.
+2000 samples (0 females, 0 males, 2000 ambiguous; 2000 founders) loaded from
+tmp/interaction_teaching/B_neutered/cohort_binary.fam.
+5000 variants loaded from
+tmp/interaction_teaching/B_neutered/cohort_binary.bim.
+1 quantitative phenotype loaded (2000 values).
+Calculating allele frequencies... done.
+--glm linear regression on phenotype 'Y': done.
+Results written to tmp/interaction_teaching/B_neutered/scan.Y.glm.linear .
+
+End time: Tue Dec  8 12:40:15 2026

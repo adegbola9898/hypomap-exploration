@@ -1,0 +1,28 @@
+{
+  "status": "preserved",
+  "sha256": {
+    "generation.json": "b77b4f02d038e85b2f2a645f220f9e08325ab3466523c74daaa29dbb8da1dccc",
+    "scan_execution.json": "42aba1888c7462847048727455ce74964a9119ca2225632f06639b9fda0c6f30",
+    "verification.json": "84affa58310a4d2d48682ad025a5ee499596706e9c2301ee8be432962f5faa90",
+    "variants.tsv": "2de0f7b090547b3ee1b09c7831caac53ea376fc1b80f29907a6351d98f99345f",
+    "target_regression_check.tsv": "e413b339d845ec8a407bee4d8cbbe6272a93e4da5d19b2e4b82e0343874c0acc",
+    "A_intact/cohort_binary.log": "9979308a1a8523ca7156d6b185080ca2f0f992703edd1db8afb597e15868de3e",
+    "A_intact/scan.log": "0e0d5033e14df5f0937cf84699ee7c013d91edcf16f1938c60615e7e992bdc9f",
+    "A_intact/scan.Y.glm.linear": "8600e70fa44d221815cc27565257361bc1951c9d65cd951749c3390a4dfd0de1",
+    "A_neutered/cohort_binary.log": "c8bf09ffe0246f16e92138635172b417bd10dd14bd0750310127834ef6f32e23",
+    "A_neutered/scan.log": "442bbbeb9c8ba7ca111833882f071fbce112fee9a35fda6999c3aa8731acc3a0",
+    "A_neutered/scan.Y.glm.linear": "17c42f8bb8243043b784168fd55bd846957a1534ec545ad5471bdcd81db55347",
+    "B_intact/cohort_binary.log": "17f6c9d9c49c9d89217a24694be583a892e2bec72f40a8981ce2f43ca89a4bd6",
+    "B_intact/scan.log": "4fdd7574ddefb95c20984c0baa035a3cd854b01ebea0aeefebb916660edbe725",
+    "B_intact/scan.Y.glm.linear": "3ebc7c4383d8029a0664574a99b124bb94c7c340a3ac6aa9de0d8beb5ef03185",
+    "B_neutered/cohort_binary.log": "40a72c373ae8135a962bbea3869b79b0d2dcfd97e122c8d8f5f97814058d6949",
+    "B_neutered/scan.log": "3306b0b20dc27de620ed7f728d83106124439266efa513f18767a7640360151c",
+    "B_neutered/scan.Y.glm.linear": "3b8d966dacf8cd3f16ab66cadcc28fb8d9b0e3fc7f23d0fd6d8259a8e96078cd",
+    "C_intact/cohort_binary.log": "862c1ce0945af79a5d3acf3e4f742a14d9cc9170cfc8be353ec9df2340d33ac8",
+    "C_intact/scan.log": "7e0bf39f20d6f62f915d3a275f7dac90bacc9493df79a1e2f0a33b01bb318682",
+    "C_intact/scan.Y.glm.linear": "68b4bf357d90e1288c6d26f4f4b1817071b0e0dba8c2a16fc746d39740e922e8",
+    "C_neutered/cohort_binary.log": "e107eef171bea0796fafd6cc9a7c68681abf71a5f97bc94c0e1df6771b93b8c6",
+    "C_neutered/scan.log": "a646fe28538121e7c64b813019460316d64f302fff779ec057240af4cb322331",
+    "C_neutered/scan.Y.glm.linear": "36b518cdbaf25e803577352913ba5f246f933bc1c802b3ed350c3c49bde01b32"
+  }
+}

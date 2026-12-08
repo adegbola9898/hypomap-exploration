@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "n_scans": 6,
+  "n_association_rows": 30000,
+  "n_target_regression_comparisons": 6,
+  "relative_tolerance": 0.0001,
+  "absolute_tolerance": 1e-08,
+  "checks": [
+    "Generation and scan-output checksums",
+    "Variant identities and coordinates",
+    "Sample identifiers and order",
+    "Observation counts and finite regression statistics",
+    "A-aligned target estimates, standard errors and p-values"
+  ],
+  "generation_sha256": "b77b4f02d038e85b2f2a645f220f9e08325ab3466523c74daaa29dbb8da1dccc",
+  "execution_sha256": "42aba1888c7462847048727455ce74964a9119ca2225632f06639b9fda0c6f30",
+  "source_results_sha256": "0e8248f817b3cdf61b2add4ccf07794ad61fe423d5dd56cf28f64d14429a22a7",
+  "comparison_sha256": "e413b339d845ec8a407bee4d8cbbe6272a93e4da5d19b2e4b82e0343874c0acc"
+}
