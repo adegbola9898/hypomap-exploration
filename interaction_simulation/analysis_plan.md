@@ -244,3 +244,57 @@ interaction or obtaining a particular rejection rate.
 
 LD simulation, real canine data, fine-mapping and causal-gene
 identification require a separate scope decision.
+
+## Group-GWAS teaching figure
+
+Purpose:
+Show group-specific association scans beside the corresponding
+genetic-effect estimates and formal interaction interval.
+
+Use final-stage repetition 0 for each scenario A, B and C.
+Reconstruct these datasets using the committed stream scheme.
+Verify their fitted results against the saved final model records.
+
+Preserve the original G, N and Y exactly.
+Add 4,999 independent null variants; they do not contribute to Y.
+The resulting panel contains 5,000 variants, including the target.
+
+Teaching-panel master seed: 20261121.
+Separate streams:
+- Null allele-frequency specification: (2, 0).
+- Null genotypes for scenario_id: (2, 1, scenario_id).
+
+Draw the 4,999 null frequency parameters once from Uniform(0.05, 0.50).
+Reuse that specification across scenarios.
+Generate null dosages independently from Binomial(2, p).
+Keep these streams separate from phenotype generation.
+
+Use the existing 5,000-position synthetic chromosome layout.
+Place target001 at chromosome 1, position 66000.
+Assign null0001 through null4999 to remaining positions in genomic order.
+All dosages count A; the other allele is G.
+These coordinates do not identify actual canine loci.
+
+Split each reconstructed cohort by N.
+Run one PLINK 2 additive linear scan per group:
+three scenarios times two groups, six scans in total.
+Use the existing PED/MAP exporter and verified PLINK commands.
+
+Validate result identities, coordinates, observation counts,
+tested alleles and finite regression statistics.
+Compare target001 with the corresponding saved Python group fit:
+A-aligned estimate, standard error and two-sided p-value.
+Use relative tolerance 1e-4 and absolute tolerance 1e-8 for PLINK
+text precision. Keep the combined Python interaction inference.
+
+Show the scan-wide reference p = 0.05 / 5000 on Manhattan panels.
+Keep this distinct from the predefined single-target interaction
+analysis threshold p < 0.05.
+
+Preserve settings, stream keys, commands, versions, checksums,
+scan results and target regression comparisons.
+Individual-level files remain under tmp/.
+
+Stop after the six predefined scans pass validation and the figure
+is readable. Do not select another repetition or change effects
+based on the appearance of the scans.
