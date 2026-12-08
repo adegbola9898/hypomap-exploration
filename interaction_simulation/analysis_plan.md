@@ -66,11 +66,11 @@ A tested implementation, checked results table, two figures and
 a short interpretation explaining findings and limitations.
 
 ## Status
-Data generation and model fitting are implemented and tested.
-Model tests verify known slopes, standard errors, t-based intervals,
-p-values, interaction/slope-difference agreement and input validation.
-Scenario execution, repeated-simulation summaries and interaction
-figures remain pending.
+Complete: tested generation and model fitting, accepted technical
+pilot, 1,000 verified final repetitions per scenario, uncertainty
+summaries, six validated teaching scans and both Phase B figures.
+See final_findings.md for interpretation and evidence locations.
+The predefined simulation and scan stopping limits have been reached.
 
 ## Data-generator interface
 simulate_dataset(settings, rng)
