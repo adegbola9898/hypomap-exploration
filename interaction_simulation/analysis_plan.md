@@ -66,7 +66,11 @@ A tested implementation, checked results table, two figures and
 a short interpretation explaining findings and limitations.
 
 ## Status
-Plan documented; implementation has not started.
+Data generation and model fitting are implemented and tested.
+Model tests verify known slopes, standard errors, t-based intervals,
+p-values, interaction/slope-difference agreement and input validation.
+Scenario execution, repeated-simulation summaries and interaction
+figures remain pending.
 
 ## Data-generator interface
 simulate_dataset(settings, rng)
