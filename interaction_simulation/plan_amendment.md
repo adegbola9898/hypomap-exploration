@@ -57,7 +57,7 @@ Synthetic coordinates must not be annotated as actual canine loci.
 - gwas/README.md
 - gwas/evidence/n500_rep000_generation.json
 
-## Current checkpoint
+## Historical checkpoint (2026-12-02)
 The first 500-individual scan, selected Python regression comparisons
 and Manhattan preview are complete.
 The single-cohort runner contract is documented; implementation

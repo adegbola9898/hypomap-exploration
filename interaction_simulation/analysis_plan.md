@@ -147,3 +147,100 @@ group-specific allele frequency.
 
 The function does not mutate its input, write files or classify
 results as significant. Nonfinite inference outputs raise an error.
+
+## Phase B execution contract
+
+Use the existing simulate_dataset and fit_models functions.
+Master seed: 20261121.
+
+Scenario identifiers:
+- A: 0
+- B: 1
+- C: 2
+
+Construct each RNG directly using:
+numpy.random.default_rng(
+    numpy.random.SeedSequence(
+        20261121, spawn_key=(stage, scenario_id, repetition)
+    )
+)
+
+Stages:
+- Technical pilot: stage 0, repetitions 0-19 per scenario.
+- Final analysis: stage 1, repetitions 0-999 per scenario.
+
+Pilot repetitions are separate from the final analysis.
+Execution order must not change a repetition's data.
+Never replace a failed repetition with a different seed.
+
+Use the scenario settings already specified in this document.
+For each repetition, retain the three model rows plus:
+- stage
+- scenario
+- repetition
+- true_effect
+
+True effects by output row (intact, neutered, interaction):
+- A: 0.15, 0.15, 0.00
+- B: 0.15, 0.35, 0.20
+- C: 0.15, 0.35, 0.20
+
+Check interaction estimate equals neutered minus intact slope:
+relative tolerance 1e-8; absolute tolerance 1e-10.
+
+A successful pilot contains 60 repetitions and 180 model rows.
+A successful final analysis contains 3,000 repetitions and 9,000
+model rows, with no duplicate or missing scenario/repetition/effect keys.
+
+Record settings, stream scheme, software versions, Git commit,
+working-tree status and result checksum.
+Record any failure with its stage, scenario and repetition.
+Do not silently omit failures or mark an incomplete batch complete.
+Refuse to overwrite an existing batch output directory.
+
+Pilot acceptance:
+- All planned fits complete with finite inference outputs.
+- Sample counts and effect labels match the contract.
+- All slope-difference checks pass.
+- Results are reproducible for a selected fixed stream.
+
+Pilot acceptance does not depend on achieving particular p-values,
+rejection rates or effect estimates.
+
+Use final-stage repetition 0 for each scenario's illustrative results.
+Do not select examples based on significance.
+
+The repeated analysis fits one designated variant in Python.
+It does not run thousands of full GWAS scans.
+Any separate group-GWAS teaching panels must preserve the designated
+variant and phenotype from the predefined illustrative repetition.
+
+## Stopping rules and scope guardrails
+
+Phase A is complete. Reopen it only for a concrete defect or an
+explicitly agreed scope change.
+
+For Phase B:
+- Run exactly 20 pilot repetitions per scenario using pilot streams.
+- Accept the pilot on computational correctness, not significance,
+  effect direction or proximity to expected rejection rates.
+- After pilot acceptance, run exactly 1,000 final repetitions per scenario.
+- Do not add repetitions to obtain more favourable findings.
+- Investigate failures; never silently exclude or replace them.
+- If a defect requires regeneration, retain the original settings and
+  stream keys and document the correction.
+- Reuse tested generation, fitting and summary functions.
+- Additional implementation must serve a stated analysis requirement
+  or resolve a demonstrated defect.
+
+Close Phase B when all planned runs are accounted for, summaries
+include Monte Carlo uncertainty, the predefined illustrative results
+and two Phase B figures are complete, and interpretation and
+reproduction instructions are saved.
+
+The milestone must end with passing tests, committed results and
+a clean working tree. Completion does not depend on detecting an
+interaction or obtaining a particular rejection rate.
+
+LD simulation, real canine data, fine-mapping and causal-gene
+identification require a separate scope decision.
