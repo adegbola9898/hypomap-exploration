@@ -62,3 +62,87 @@ Validation:
 Empirical frequencies and correlations need not equal their generating
 parameters exactly. Do not reject or redraw a valid sample because
 its realised LD or allele frequencies look unusual.
+
+## Synthetic expression and phenotype
+
+Module:
+interaction_simulation/locus_to_gene/phenotypes.py
+
+Function:
+simulate_phenotypes(
+    genotypes, n_intact, scenario, expression_rng, trait_rng
+)
+
+Purpose:
+Generate expression and Y from the frozen synthetic mechanism.
+Consume the genotype matrix produced by simulate_genotypes;
+do not generate or reorder genotypes.
+
+Inputs:
+- genotypes: a two-dimensional NumPy integer array with 101 columns.
+  Values must be 0, 1 or 2; Boolean arrays are invalid.
+  Columns must follow SIM0001 through SIM0101.
+- n_intact: integer excluding Booleans, with
+  0 < n_intact < number of genotype rows.
+- scenario: exactly "A", "B" or "C".
+- expression_rng and trait_rng: distinct numpy.random.Generator
+  objects. The caller supplies independently seeded streams.
+- Small groups are permitted for unit tests. The eventual runner
+  enforces the frozen experimental sample sizes.
+
+Validate all inputs before consuming either RNG.
+Invalid inputs raise ValueError.
+Neither the genotype array nor its ordering is changed.
+
+Sample and gene ordering:
+- Sample IDs: sample000001, sample000002, etc.
+- The first n_intact rows have N=0; remaining rows have N=1.
+- Gene order:
+  NR5A2, PTPRC, ATP6V1G3, NEK7, LHX9, DENND1B, CRB1.
+- All output tables share this sample order and an index named IID.
+
+Generation:
+1. Draw expression errors with expression_rng.normal(
+       0.0, 1.0, size=(n_samples, 7)
+   ).
+   Columns follow the gene order above.
+2. Add 0.60 * genotypes[:, 50] to the DENND1B column.
+3. Add 0.60 * genotypes[:, 55] to the LHX9 column.
+4. Select the synthetic effector and expression coefficient:
+   A: DENND1B, coefficient 0.40 for both groups.
+   B: DENND1B, coefficient 0.40 + 0.40 * N.
+   C: LHX9, coefficient 0.40 + 0.40 * N.
+5. Draw trait errors with trait_rng.normal(
+       0.0, 1.0, size=n_samples
+   ).
+6. Calculate:
+   Y = 0.30 * N + coefficient * effector_expression + trait_error.
+
+No standardisation, clipping, filtering or redraws.
+These are synthetic expression units and a continuous teaching
+trait, not measured canine expression or literal BCS values.
+
+Output:
+A dictionary with exactly:
+- expression: floating-point DataFrame with the seven gene columns.
+- phenotypes: DataFrame with columns N and Y; N is integer and
+  Y is floating point.
+
+Do not return the effector label, generating coefficients or
+residuals in these analysis-facing tables. The runner will record
+the answer key separately for evaluation.
+
+Reproducibility:
+- Recreating both RNG states reproduces all outputs.
+- Both supplied RNGs advance according to the documented draws.
+- No global RNG, file writes or model fitting.
+- Equal starting expression RNG states and identical genotypes
+  produce identical expression across scenarios.
+- Changing only the trait RNG cannot change expression.
+
+Tests:
+- Schema, sample alignment, group ordering and input preservation.
+- Exact reconstruction of expression and Y from fixed RNG states.
+- Scenario A/B/C equations, including column 50 versus column 55.
+- Reproducibility, stream separation and RNG advancement.
+- Invalid inputs rejected without advancing either valid RNG.
